@@ -142,9 +142,15 @@ npm run smoke        # publish → resolve → marker → index → delete → 4
 npm run test:types   # all six default post types, plus media upload
 ```
 
-Both run against static output on a plain static server, **not `jekyll serve`**. WEBrick
-resolves extension-less paths, so `jekyll serve` will happily hide a missing `permalink`
-that breaks on a real static host.
+Both run against built output, **not `jekyll serve`** — WEBrick resolves extension-less
+paths, so the dev server hides a missing `permalink` that breaks on a real static host.
+
+Do not assume the static server is what catches that, though: `http-server`, which
+`npm run serve` uses, has its own `.html` fallback on by default, so it answers
+`/notes/hello` with `200` whether Jekyll wrote `notes/hello/index.html` or a flat
+`notes/hello.html`. No HTTP assertion here can tell those apart. What actually catches a
+missing `permalink` is `test/all-types.mjs`, which inspects the built files on disk and
+fails if any collection rendered flat.
 
 ## MongoDB is optional, with one exception
 
