@@ -1,5 +1,5 @@
 import { execSync } from "node:child_process";
-import fs, { rmSync } from "node:fs";
+import fs from "node:fs";
 import process from "node:process";
 
 import jwt from "jsonwebtoken";
@@ -54,9 +54,19 @@ if (!PHOTO) {
 // Compare paths, which holds whichever form is stored.
 const PHOTO_PATH = new URL(PHOTO, SITE).pathname;
 
+// Every other type below gets a run-unique slug for free: with no `name`,
+// @indiekit/endpoint-micropub slugs from the publish timestamp
+// (md5(published).slice(0, 5)). The article has a `name`, so it slugs from
+// that instead (excerpt(name, 5)) — constant name, constant slug. On a
+// second run, store-file-system's createFile() finds _articles/an-article.md
+// already on disk and silently no-ops (no write, no error, no new post),
+// which is exactly what breaks idempotency here. Fold in a run-unique
+// timestamp so the article's slug changes every run too.
+const RUN_ID = Date.now();
+
 // [type, properties, strings the page must contain, strings it must not]
 const TYPES = [
-  ["article", { name: "An Article", content: "MARKER_article" }, ["MARKER_article"]],
+  ["article", { name: `An Article ${RUN_ID}`, content: "MARKER_article" }, ["MARKER_article"]],
   ["note", { content: "MARKER_note" }, ["MARKER_note"]],
   ["bookmark", { "bookmark-of": "https://example.com/x", content: "MARKER_bookmark" }, ["MARKER_bookmark"]],
   // preset-jekyll writes likes as front matter only — no body content — so
@@ -119,7 +129,6 @@ for (const [type, properties, wants, banned = []] of TYPES) {
 // The uploaded image itself must be served — the photo post above links to it.
 published.push(["media", PHOTO, [], []]);
 
-rmSync("_site", { recursive: true, force: true });
 execSync("bundle exec jekyll clean && bundle exec jekyll build --quiet", {
   stdio: "ignore",
 });

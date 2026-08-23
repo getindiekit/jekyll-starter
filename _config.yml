@@ -23,9 +23,6 @@ defaults:
   - scope: { path: "", type: replies }
     values: { layout: post }
 
-# NOTE: setting `exclude:` replaces Jekyll's built-in default list (it does not
-# merge with it), so Gemfile/Gemfile.lock/node_modules must be repeated here
-# even though they'd normally be excluded for free.
 exclude:
   - node_modules
   - package.json
@@ -33,5 +30,3 @@ exclude:
   - indiekit.config.js
   - test
   - README.md
-  - Gemfile
-  - Gemfile.lock
