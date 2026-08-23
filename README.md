@@ -20,7 +20,9 @@ into `PASSWORD_SECRET`, and restart. Then in a second terminal:
 npm run build && npm run serve   # your site on :8080
 ```
 
-Publish a post in Indiekit and open the URL it gives you.
+Publish a post in Indiekit, then **re-run `npm run build`** and open the URL it gave you.
+Nothing watches for you: `npm run build` is one-shot, so a freshly published post 404s
+until you rebuild.
 
 When you deploy, point `indiekit:` in `_config.yml` at where Indiekit actually runs. The
 `authorization_endpoint`, `token_endpoint` and `micropub` `<link rel>` tags are built from
@@ -29,7 +31,7 @@ visitor at their own machine, so IndieAuth works for nobody. Jekyll has no envir
 interpolation in `_config.yml`, so there are two ways to set it: edit `_config.yml` directly
 (simplest for one deployment), or layer a second config file at build time:
 
-```sh
+```yaml
 # _config.production.yml
 indiekit: https://indiekit.example.com
 ```
@@ -159,6 +161,10 @@ Everything above works with no database at all. Without MongoDB, `npm run smoke`
 skipped` — that skip is expected, not a broken template. Deleting a *published* post through
 Indiekit's Micropub `delete` action needs a database to track it
 ([indiekit#904](https://github.com/getindiekit/indiekit/issues/904)).
+
+To run it, point Indiekit at a database and set the same `MONGO_URL` for the tests —
+that variable is what `test/smoke.mjs` branches on. With it set, `npm run smoke`
+reports `6/6 assertions passed`.
 
 If you need to remove a post, delete its Markdown file under the `_`-prefixed collection
 directory and rebuild — `npm run build` runs `jekyll clean` first, so the stale page is always

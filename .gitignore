@@ -3,6 +3,10 @@ _site/
 .jekyll-cache/
 .jekyll-metadata
 Gemfile.lock
+# `bundler-cache: true` and `bundle install --path` put gems here, and this
+# repo's root is the content store — keep them out of it.
+vendor/
+.bundle/
 _articles/
 _bookmarks/
 _likes/
