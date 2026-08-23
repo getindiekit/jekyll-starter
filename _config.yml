@@ -1,0 +1,37 @@
+title: An Indiekit site
+indiekit: http://localhost:3000
+
+collections:
+  articles:  { output: true, permalink: /articles/:name/ }
+  bookmarks: { output: true, permalink: /bookmarks/:name/ }
+  likes:     { output: true, permalink: /likes/:name/ }
+  notes:     { output: true, permalink: /notes/:name/ }
+  photos:    { output: true, permalink: /photos/:name/ }
+  replies:   { output: true, permalink: /replies/:name/ }
+
+defaults:
+  - scope: { path: "", type: articles }
+    values: { layout: post }
+  - scope: { path: "", type: bookmarks }
+    values: { layout: post }
+  - scope: { path: "", type: likes }
+    values: { layout: post }
+  - scope: { path: "", type: notes }
+    values: { layout: post }
+  - scope: { path: "", type: photos }
+    values: { layout: post }
+  - scope: { path: "", type: replies }
+    values: { layout: post }
+
+# NOTE: setting `exclude:` replaces Jekyll's built-in default list (it does not
+# merge with it), so Gemfile/Gemfile.lock/node_modules must be repeated here
+# even though they'd normally be excluded for free.
+exclude:
+  - node_modules
+  - package.json
+  - package-lock.json
+  - indiekit.config.js
+  - test
+  - README.md
+  - Gemfile
+  - Gemfile.lock
