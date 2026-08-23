@@ -1,0 +1,23 @@
+{
+  "name": "jekyll-starter",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24.17" },
+  "scripts": {
+    "start": "indiekit serve",
+    "build": "bundle exec jekyll clean && bundle exec jekyll build",
+    "serve": "npx http-server _site -p 8080 -s",
+    "smoke": "node test/smoke.mjs",
+    "test:types": "node test/all-types.mjs"
+  },
+  "dependencies": {
+    "@indiekit/indiekit": "^1.0.0-beta.29",
+    "@indiekit/preset-jekyll": "^1.0.0-beta.28",
+    "@indiekit/store-file-system": "^1.0.0-beta.28"
+  },
+  "devDependencies": {
+    "bcrypt": "^5.1.1",
+    "http-server": "^14.1.1",
+    "jsonwebtoken": "^9.0.2"
+  }
+}

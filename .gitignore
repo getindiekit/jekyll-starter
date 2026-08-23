@@ -1,0 +1,16 @@
+node_modules/
+_site/
+.jekyll-cache/
+.jekyll-metadata
+Gemfile.lock
+_articles/
+_bookmarks/
+_likes/
+_notes/
+_photos/
+_replies/
+media/
+.env
+
+# A template should not pin transitive deps for people cloning months later
+package-lock.json
