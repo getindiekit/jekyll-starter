@@ -42,8 +42,9 @@ bundle exec jekyll build --config _config.yml,_config.production.yml
 
 ## URLs, and the two lines that matter
 
-`indiekit.config.js` sets `path` and `url` to the same shape for every post type, so
-`_notes/hello.md` is reported and served as `/notes/hello`.
+**Default — dateless.** `indiekit.config.js` sets `path` and `url` to the same shape for
+every post type, so `_notes/hello.md` is reported and served as `/notes/hello`. Change the
+shape there and both halves stay in step.
 
 Every collection in `_config.yml` needs **both**:
 
