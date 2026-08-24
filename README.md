@@ -57,28 +57,37 @@ to disk and never become pages. The trailing-slash `permalink` makes Jekyll writ
 works on GitHub Pages and Netlify, which fall back to `.html`, and 404s on a plain static
 host. If you add a post type, add its collection here too.
 
-**Dated URLs — opt-in.** If you want `/notes/2026/08/22/hello`, remove the `postTypes` block
-from `indiekit.config.js` so the preset's defaults apply, and change the collection to:
+**Dated URLs — opt-in.** If you want `/notes/2026/08/22/hello`, leave the file paths alone
+and change two things. First the advertised URL in `indiekit.config.js`:
+
+```js
+url: `${collection}/{yyyy}/{MM}/{dd}/{slug}`,   // path stays _${collection}/{slug}.md
+```
+
+then the collection's permalink in `_config.yml`:
 
 ```yaml
 notes: { output: true, permalink: /notes/:year/:month/:day/:title/ }
 ```
 
-Verified working for `notes` — Jekyll strips the date prefix for `:title`, and the result
-matches `preset-jekyll`'s own default URL shape.
+One entry per collection. Jekyll takes the date from each post's front matter, which
+`preset-jekyll` already writes as `date`, so the filenames stay dateless and nothing needs
+renaming.
 
-This is incomplete for `article`, though. Left unconfigured, `article` goes to Jekyll's
-built-in `_posts` collection (`_posts/2026-08-23-hello.md`), not one of the six declared
-collections above, and stock Jekyll renders that to a flat `/2026/08/23/hello.html` — so the
-URL the preset reports 404s even after the change above. Fix it at the top level of
-`_config.yml`:
+Verified against Jekyll 4.4.1: `_notes/hello.md` with a `date` builds to
+`_site/notes/2026/08/24/hello/index.html`.
+
+`article` needs one extra line. Unlike the other five it can also live in Jekyll's built-in
+`_posts` collection, and stock Jekyll renders that to a flat `/2026/08/23/hello.html` — an
+extension the preset does not advertise. If you move articles there, set the site-wide
+permalink too:
 
 ```yaml
 permalink: /:year/:month/:day/:title/
 ```
 
-See [indiekit#902](https://github.com/getindiekit/indiekit/issues/902) for why any of this is
-needed.
+See [indiekit#902](https://github.com/getindiekit/indiekit/issues/902) for why the preset's
+own defaults do not resolve on their own.
 
 ## How the Jekyll starter differs
 
@@ -117,8 +126,10 @@ posts keep being served — Jekyll does not prune its own destination on a plain
 feed and no tag or category pages — those come from `jekyll-feed` and from `minima`. The Hugo
 sibling emits `index.xml`, `tags/` and `categories/` natively and keeps them.
 
-**Dated URLs genuinely work here for `notes`, unlike Hugo's (unverified) — but not for
-`article`** without the extra top-level `permalink` above. See the URLs section.
+**Dated URLs need a permalink per collection, and one more for `article`.** All three
+starters can do dated URLs; Jekyll is the only one where a post type (`article`) can also
+land in a built-in collection (`_posts`) that needs its own site-wide permalink. See the
+URLs section.
 
 ## What this is not
 
